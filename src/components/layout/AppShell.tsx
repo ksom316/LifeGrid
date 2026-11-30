@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { SearchPalette } from '../search/SearchPalette'
+import { SearchPalette } from '../search/SearchPalette'\nimport { useLocation } from 'react-router-dom'\nimport { useAuth } from '../../state/AuthContext'
 import { isSearchShortcut, isTypingTarget } from '../../utils/keyboard'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation()\n  const { user } = useAuth()\n  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const lastFocusedRef = useRef<HTMLElement | null>(null)
 
