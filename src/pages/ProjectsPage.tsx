@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'\nimport { usePersistentPageState } from '../state/usePersistentPageState'
 import { projectPriority } from '../data/projects'
 import { useAppData } from '../state/AppDataContext'
 import type { Project, ProjectPriority, ProjectStatus } from '../types/domain'
@@ -48,10 +48,10 @@ function sortProjects(projects: Project[], sort: SortOption): Project[] {
 
 export function ProjectsPage() {
   const { status, error, projects, tasks, refresh } = useAppData()
-  const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
-  const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('all')
-  const [sort, setSort] = useState<SortOption>('updated')
+  const [search, setSearch] = usePersistentPageState('projects', '')
+  const [statusFilter, setStatusFilter] = usePersistentPageState<StatusFilter>('projects-status', 'all')
+  const [priorityFilter, setPriorityFilter] = usePersistentPageState<PriorityFilter>('projects-priority', 'all')
+  const [sort, setSort] = usePersistentPageState<SortOption>('projects-sort', 'updated')
   const [isCreateOpen, setCreateOpen] = useState(false)
 
   const filteredProjects = useMemo(() => {
