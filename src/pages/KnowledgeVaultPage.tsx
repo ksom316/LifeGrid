@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'\nimport { usePersistentPageState } from '../state/usePersistentPageState'
+import { useMemo, useState } from 'react'
+import { usePersistentPageState } from '../state/usePersistentPageState'
 import { notePinned } from '../data/notes'
 import { useAppData } from '../state/AppDataContext'
 import type { Note } from '../types/domain'
