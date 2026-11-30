@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { SearchPalette } from '../search/SearchPalette'\nimport { useLocation } from 'react-router-dom'\nimport { useAuth } from '../../state/AuthContext'
+import { SearchPalette } from '../search/SearchPalette'
+import { useLocation } from 'react-router-dom'
+import { useAuth } from '../../state/AuthContext'
 import { isSearchShortcut, isTypingTarget } from '../../utils/keyboard'
 import { MobileNav } from './MobileNav'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const location = useLocation()\n  const { user } = useAuth()\n  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation()
+  const { user } = useAuth()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const lastFocusedRef = useRef<HTMLElement | null>(null)
 
@@ -20,6 +24,21 @@ export function AppShell({ children }: { children: ReactNode }) {
     setSearchOpen(false)
     lastFocusedRef.current?.focus()
   }
+
+  useEffect(() => {
+    const key = `life-grid:scroll:v1:${user?.id ?? 'local'}:${location.pathname}`
+    const saved = sessionStorage.getItem(key)
+    if (saved) {
+      const y = Number(saved)
+      if (Number.isFinite(y)) requestAnimationFrame(() => window.scrollTo(0, y))
+    }
+    const save = () => sessionStorage.setItem(key, String(window.scrollY))
+    window.addEventListener('scroll', save, { passive: true })
+    return () => {
+      save()
+      window.removeEventListener('scroll', save)
+    }
+  }, [location.pathname, user?.id])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
