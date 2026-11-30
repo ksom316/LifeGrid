@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAppData } from '../../state/AppDataContext'
+import { useAppData } from '../../state/AppDataContext'\nimport { usePersistentPageState } from '../../state/usePersistentPageState'
 import type { Project, Task } from '../../types/domain'
 import { isOverdue, isToday, todayKey } from '../../utils/date'
 import { Badge } from '../ui/Badge'
@@ -15,7 +15,7 @@ const PRIORITY_TONE = { high: 'danger', medium: 'warning', low: 'neutral' } as c
 export function DailyPlanner() {
   const { tasks, projects, dailyPlans, addDailyPriority, removeDailyPriority, toggleTaskDone } =
     useAppData()
-  const [pickerTaskId, setPickerTaskId] = useState('')
+  const [pickerTaskId, setPickerTaskId] = usePersistentPageState('daily-planner-task', '')
   const today = todayKey()
   const plan = dailyPlans.find((p) => p.id === today)
   const priorityTaskIds = plan?.taskIds ?? []
