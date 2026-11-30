@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'\nimport { usePersistentPageState } from '../state/usePersistentPageState'
 import { notePinned } from '../data/notes'
 import { useAppData } from '../state/AppDataContext'
 import type { Note } from '../types/domain'
@@ -34,10 +34,10 @@ function sortNotes(notes: Note[], sort: SortOption): Note[] {
 
 export function KnowledgeVaultPage() {
   const { status, error, notes, projects, refresh } = useAppData()
-  const [search, setSearch] = useState('')
-  const [tagFilter, setTagFilter] = useState<TagFilter>('all')
-  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('all')
-  const [sort, setSort] = useState<SortOption>('updated')
+  const [search, setSearch] = usePersistentPageState('vault', '')
+  const [tagFilter, setTagFilter] = usePersistentPageState<TagFilter>('vault-tag', 'all')
+  const [projectFilter, setProjectFilter] = usePersistentPageState<ProjectFilter>('vault-project', 'all')
+  const [sort, setSort] = usePersistentPageState<SortOption>('vault-sort', 'updated')
   const [isCreateOpen, setCreateOpen] = useState(false)
 
   const allTags = useMemo(() => {
