@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAppData } from '../../state/AppDataContext'
+import { useAppData } from '../../state/AppDataContext'\nimport { usePersistentPageState } from '../../state/usePersistentPageState'
 import type { FocusSession, FocusSessionType } from '../../types/domain'
 import {
   DEFAULT_DURATIONS,
@@ -37,10 +37,7 @@ export function FocusTimerCard() {
 
   const activeSession = focusSessions.find(isActiveOrPaused)
 
-  const [durations, setDurations] = useState<Record<FocusSessionType, number>>(DEFAULT_DURATIONS)
-  const [selectedType, setSelectedType] = useState<FocusSessionType>('focus')
-  const [projectId, setProjectId] = useState('')
-  const [taskId, setTaskId] = useState('')
+  const [durations, setDurations] = usePersistentPageState<Record<FocusSessionType, number>>('focus-durations', DEFAULT_DURATIONS)\n  const [selectedType, setSelectedType] = usePersistentPageState<FocusSessionType>('focus-type', 'focus')\n  const [projectId, setProjectId] = usePersistentPageState('focus-project', '')\n  const [taskId, setTaskId] = usePersistentPageState('focus-task', '')
   const [justFinished, setJustFinished] = useState<FocusSession | null>(null)
   const [isEndConfirmOpen, setEndConfirmOpen] = useState(false)
   const [now, setNow] = useState(() => Date.now())
